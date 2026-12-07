@@ -21,6 +21,8 @@ try:
         cursor.execute(file.read())
 
     connection.commit()
+    cursor.execute("SELECT to_regclass('public.cursos');")
+    print("Tabela criada:", cursor.fetchone()[0])
 
 except psycopg2.Error as e:
     print(f'O PostgreSQL lançou uma exceção: {str(e)}')

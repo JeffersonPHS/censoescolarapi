@@ -1,12 +1,7 @@
 from helpers.application import app
-from controllers.instituicaoEnsinoController import instituicao_ensino_bp
-from controllers.IndexController import index_bp
+from helpers.api import api
 
-
-
-app.register_blueprint(instituicao_ensino_bp)
-app.register_blueprint(index_bp)
-
+api.init_app(app)
 
 
 def main(arg=[]):

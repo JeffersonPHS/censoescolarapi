@@ -1,10 +1,9 @@
 import os
 import psycopg2
 from flask import g
-from dotenv import load_dotenv
 from helpers.application import app
 
-load_dotenv()
+
 
 
 #DATABASE = 'censoescolar.db'
