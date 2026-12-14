@@ -1,5 +1,5 @@
 from flask import request
-from psycopg2 import Error as DatabaseError
+from sqlalchemy.exc import SQLAlchemyError as DatabaseError
 from marshmallow import ValidationError
 from flask_restful import Resource
 
@@ -45,7 +45,7 @@ class InstituicoesResource(Resource):
             return {"mensagem": "Problema ao estabelecer a conexão"}, 500
 
 
-# Rota: /v1/instituicoesensino/<int:id> (com ID)
+
 class InstituicaoResource(Resource):
     def get(self, id):
         try:
@@ -101,6 +101,52 @@ class InstituicaoCursosResource(Resource):
                 return {"mensagem": "Instituição de ensino não encontrada"}, 404
 
             return cursos, 200
+
+        except DatabaseError:
+            return {"mensagem": "Problema ao estabelecer a conexão"}, 500
+
+
+
+
+class InstituicaoIndicadoresResource(Resource):
+    def get(self):
+        try:
+            co_uf = request.args.get("co_uf", type=int)
+
+            if co_uf is None:
+                return {"erro": "O parâmetro co_uf é obrigatório e deve ser numérico"}, 400
+
+            service = InstituicaoEnsinoService()
+            indicadores = service.get_indicadores_by_uf(co_uf)
+
+            if indicadores is None:
+                return {"mensagem": "UF não encontrada"}, 404
+
+            return indicadores, 200
+
+        except DatabaseError:
+            return {"mensagem": "Problema ao estabelecer a conexão"}, 500
+
+
+
+
+
+
+
+
+
+
+# Rota: /v1/municipios/<int:id>/resumo
+class MunicipioResumoResource(Resource):
+    def get(self, id):
+        try:
+            service = InstituicaoEnsinoService()
+            resumo = service.get_resumo_by_municipio(id)
+
+            if resumo is None:
+                return {"mensagem": "Município não encontrado"}, 404
+
+            return resumo, 200
 
         except DatabaseError:
             return {"mensagem": "Problema ao estabelecer a conexão"}, 500

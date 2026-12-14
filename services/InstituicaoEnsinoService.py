@@ -72,3 +72,13 @@ class InstituicaoEnsinoService():
         if instituicao is None:
             return False
         return self.instituicaoEnsinoRepository.softDeleteInstituicao(id)
+
+
+    def get_indicadores_by_uf(self, co_uf):
+        return self.instituicaoEnsinoRepository.getIndicadoresByUf(co_uf)
+
+
+        
+
+    def get_resumo_by_municipio(self, municipio_id):
+        return self.instituicaoEnsinoRepository.getResumoByMunicipio(municipio_id)
